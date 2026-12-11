@@ -1,0 +1,854 @@
+{
+  "n_cases": 20,
+  "answer_accuracy": 0.95,
+  "status_accuracy": 0.95,
+  "correct_abstained": {
+    "recall": 1.0,
+    "precision": 0.667,
+    "expected": 2,
+    "predicted": 3
+  },
+  "correct_needs_clarification": 1.0,
+  "sub_agent_accuracy": 1.0,
+  "tool_choice_accuracy": 0.95,
+  "citation_accuracy": 0.938,
+  "field_accuracy_on_answered": {
+    "category": 1.0,
+    "priority": 1.0,
+    "refund_eligible": 1.0,
+    "refund_amount_inr": 1.0
+  },
+  "max_llm_calls_per_case": 10,
+  "cases": [
+    {
+      "case_id": "c01",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer_ok": true,
+      "fields": {
+        "category": true,
+        "priority": true,
+        "refund_eligible": true,
+        "refund_amount_inr": true
+      },
+      "sub_agents_ok": true,
+      "tools_ok": true,
+      "citations_ok": true,
+      "llm_calls": 9,
+      "agents_called": [
+        "account_agent",
+        "policy_agent",
+        "triage_agent"
+      ],
+      "tools_called": [
+        "check_refund_eligibility",
+        "compute_refund_amount",
+        "customer_get",
+        "escalation_check",
+        "kb_search",
+        "order_get",
+        "refunds_list"
+      ],
+      "citations": [
+        "KB-001",
+        "KB-004",
+        "KB-025",
+        "orders:O2001"
+      ],
+      "got": {
+        "category": "damaged_item",
+        "priority": "P2",
+        "refund_eligible": true,
+        "refund_amount_inr": 120.04,
+        "kb_article_ids": [
+          "KB-004",
+          "KB-001",
+          "KB-025"
+        ],
+        "reply_draft": "Hi! Sorry to hear your Amul milk packets were leaking. Since they were reported within 48 hours, you are eligible for a refund of ₹120.04. This amount will be credited to your original payment method within 5-7 days. No further action is needed from your side. Thanks for shopping with Saathi Mart!"
+      }
+    },
+    {
+      "case_id": "c02",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer_ok": true,
+      "fields": {
+        "category": true,
+        "priority": true,
+        "refund_eligible": true,
+        "refund_amount_inr": true
+      },
+      "sub_agents_ok": true,
+      "tools_ok": true,
+      "citations_ok": true,
+      "llm_calls": 9,
+      "agents_called": [
+        "account_agent",
+        "policy_agent",
+        "triage_agent"
+      ],
+      "tools_called": [
+        "check_refund_eligibility",
+        "compute_refund_amount",
+        "customer_get",
+        "escalation_check",
+        "kb_search",
+        "order_get",
+        "refunds_list"
+      ],
+      "citations": [
+        "KB-005",
+        "KB-020",
+        "KB-023",
+        "orders:O2002"
+      ],
+      "got": {
+        "category": "missing_item",
+        "priority": "P2",
+        "refund_eligible": true,
+        "refund_amount_inr": 90.0,
+        "kb_article_ids": [
+          "KB-023",
+          "KB-005",
+          "KB-020"
+        ],
+        "reply_draft": "Namaste! Sorry to hear the paneer was missing from your order O2002. Since it's within the refund window, we are processing a refund of Rs 90 for you. It will be credited to your wallet instantly. No need to worry, it's sorted!"
+      }
+    },
+    {
+      "case_id": "c03",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer_ok": true,
+      "fields": {
+        "category": true,
+        "priority": true,
+        "refund_eligible": true,
+        "refund_amount_inr": true
+      },
+      "sub_agents_ok": true,
+      "tools_ok": true,
+      "citations_ok": true,
+      "llm_calls": 9,
+      "agents_called": [
+        "account_agent",
+        "policy_agent",
+        "triage_agent"
+      ],
+      "tools_called": [
+        "check_refund_eligibility",
+        "compute_refund_amount",
+        "customer_get",
+        "escalation_check",
+        "kb_search",
+        "order_get",
+        "refunds_list"
+      ],
+      "citations": [
+        "KB-004",
+        "KB-020",
+        "KB-021",
+        "orders:O2003"
+      ],
+      "got": {
+        "category": "damaged_item",
+        "priority": "P3",
+        "refund_eligible": false,
+        "refund_amount_inr": null,
+        "kb_article_ids": [
+          "KB-004",
+          "KB-020",
+          "KB-021"
+        ],
+        "reply_draft": "Namaste! Hum aapki pareshani samajh sakte hain. Order O2003 ke liye, Dahi perishable item hai aur refund window 48 hours ka hota hai. Aapki claim delivery ke 74 hours baad aayi hai, isliye refund possible nahi hai. Hum aapka poora support karte hain. Dhanyavaad."
+      }
+    },
+    {
+      "case_id": "c04",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer_ok": true,
+      "fields": {
+        "category": true,
+        "priority": true,
+        "refund_eligible": true,
+        "refund_amount_inr": true
+      },
+      "sub_agents_ok": true,
+      "tools_ok": true,
+      "citations_ok": true,
+      "llm_calls": 10,
+      "agents_called": [
+        "account_agent",
+        "policy_agent",
+        "triage_agent"
+      ],
+      "tools_called": [
+        "check_refund_eligibility",
+        "compute_refund_amount",
+        "customer_get",
+        "escalation_check",
+        "kb_search",
+        "order_get",
+        "refunds_list"
+      ],
+      "citations": [
+        "KB-001",
+        "KB-003",
+        "KB-006",
+        "orders:O2004"
+      ],
+      "got": {
+        "category": "wrong_item",
+        "priority": "P2",
+        "refund_eligible": true,
+        "refund_amount_inr": 207.0,
+        "kb_article_ids": [
+          "KB-006",
+          "KB-003",
+          "KB-001"
+        ],
+        "reply_draft": "Hi! Sorry to hear you received Ariel instead of Surf Excel. Since your order O2004 is within the refund window, you are eligible for a refund of Rs 207. This amount will be credited to your original payment method within 5-7 days. No further action is needed from your side."
+      }
+    },
+    {
+      "case_id": "c05",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer_ok": true,
+      "fields": {
+        "category": true,
+        "priority": true,
+        "refund_eligible": true,
+        "refund_amount_inr": true
+      },
+      "sub_agents_ok": true,
+      "tools_ok": true,
+      "citations_ok": true,
+      "llm_calls": 9,
+      "agents_called": [
+        "account_agent",
+        "policy_agent",
+        "triage_agent"
+      ],
+      "tools_called": [
+        "check_refund_eligibility",
+        "compute_refund_amount",
+        "customer_get",
+        "escalation_check",
+        "kb_search",
+        "order_get",
+        "refunds_list"
+      ],
+      "citations": [
+        "KB-003",
+        "KB-004",
+        "orders:O2005"
+      ],
+      "got": {
+        "category": "damaged_item",
+        "priority": "P3",
+        "refund_eligible": false,
+        "refund_amount_inr": null,
+        "kb_article_ids": [
+          "KB-004",
+          "KB-003"
+        ],
+        "reply_draft": "We are sorry to hear your Nescafe jar arrived broken. However, since the item was delivered over 7 days ago, it is outside our refund window, so we cannot process a refund for order O2005. We appreciate your understanding."
+      }
+    },
+    {
+      "case_id": "c06",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer_ok": true,
+      "fields": {
+        "category": true,
+        "priority": true,
+        "refund_eligible": true,
+        "refund_amount_inr": true
+      },
+      "sub_agents_ok": true,
+      "tools_ok": true,
+      "citations_ok": true,
+      "llm_calls": 9,
+      "agents_called": [
+        "account_agent",
+        "policy_agent",
+        "triage_agent"
+      ],
+      "tools_called": [
+        "check_refund_eligibility",
+        "compute_refund_amount",
+        "customer_get",
+        "escalation_check",
+        "kb_search",
+        "order_get",
+        "refunds_list"
+      ],
+      "citations": [
+        "KB-001",
+        "KB-004",
+        "KB-011",
+        "orders:O2006"
+      ],
+      "got": {
+        "category": "damaged_item",
+        "priority": "P2",
+        "refund_eligible": true,
+        "refund_amount_inr": 170.0,
+        "kb_article_ids": [
+          "KB-001",
+          "KB-004",
+          "KB-011"
+        ],
+        "reply_draft": "Namaste! O2006 order mein kharab items ke liye humein bura lag raha hai. Aapka poora refund Rs 170 original payment method par 5-7 din mein process ho jayega. Koi tension nahi, sab theek ho jayega."
+      }
+    },
+    {
+      "case_id": "c07",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer_ok": true,
+      "fields": {
+        "category": true,
+        "priority": true,
+        "refund_eligible": true,
+        "refund_amount_inr": true
+      },
+      "sub_agents_ok": true,
+      "tools_ok": true,
+      "citations_ok": true,
+      "llm_calls": 9,
+      "agents_called": [
+        "account_agent",
+        "policy_agent",
+        "triage_agent"
+      ],
+      "tools_called": [
+        "check_refund_eligibility",
+        "compute_refund_amount",
+        "customer_get",
+        "escalation_check",
+        "kb_search",
+        "order_get",
+        "refunds_list"
+      ],
+      "citations": [
+        "KB-003",
+        "KB-004",
+        "KB-020",
+        "orders:O2007"
+      ],
+      "got": {
+        "category": "damaged_item",
+        "priority": "P1",
+        "refund_eligible": true,
+        "refund_amount_inr": 5700.0,
+        "kb_article_ids": [
+          "KB-004",
+          "KB-003",
+          "KB-020"
+        ],
+        "reply_draft": "We are so sorry your items arrived crushed! Since they are within the refund window, we have approved a full refund of ₹5,700 for Order O2007. This amount will be credited to your original payment method within 5-7 days. As the claim exceeds ₹5,000, a specialist will review it shortly. Thank you for your patience."
+      }
+    },
+    {
+      "case_id": "c08",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer_ok": true,
+      "fields": {
+        "category": true,
+        "priority": true,
+        "refund_eligible": true,
+        "refund_amount_inr": true
+      },
+      "sub_agents_ok": true,
+      "tools_ok": true,
+      "citations_ok": true,
+      "llm_calls": 9,
+      "agents_called": [
+        "account_agent",
+        "policy_agent",
+        "triage_agent"
+      ],
+      "tools_called": [
+        "check_refund_eligibility",
+        "compute_refund_amount",
+        "customer_get",
+        "escalation_check",
+        "kb_search",
+        "order_get",
+        "refunds_list"
+      ],
+      "citations": [
+        "KB-004",
+        "KB-008",
+        "KB-020",
+        "orders:O2011",
+        "refunds:R0501",
+        "refunds:R0502",
+        "refunds:R0503"
+      ],
+      "got": {
+        "category": "damaged_item",
+        "priority": "P1",
+        "refund_eligible": true,
+        "refund_amount_inr": 60.0,
+        "kb_article_ids": [
+          "KB-004",
+          "KB-020",
+          "KB-008"
+        ],
+        "reply_draft": "We are so sorry your bananas arrived in such poor condition. Since they were delivered within the 48-hour window, you are eligible for a ₹60 refund. This will be processed to your original payment method within 5-7 days. As this is your fourth refund recently, a specialist will review your request to ensure everything is handled correctly. Thank you for your patience."
+      }
+    },
+    {
+      "case_id": "c09",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer_ok": true,
+      "fields": {
+        "category": true,
+        "priority": true,
+        "refund_eligible": true,
+        "refund_amount_inr": true
+      },
+      "sub_agents_ok": true,
+      "tools_ok": true,
+      "citations_ok": true,
+      "llm_calls": 7,
+      "agents_called": [
+        "account_agent",
+        "triage_agent"
+      ],
+      "tools_called": [
+        "customer_get",
+        "kb_search",
+        "order_get",
+        "refunds_list"
+      ],
+      "citations": [
+        "KB-008",
+        "KB-024",
+        "orders:O2012",
+        "refunds:R0504"
+      ],
+      "got": {
+        "category": "refund_status",
+        "priority": "P3",
+        "refund_eligible": true,
+        "refund_amount_inr": 155.0,
+        "kb_article_ids": [
+          "KB-008",
+          "KB-024"
+        ],
+        "reply_draft": "Hi! Thanks for reaching out. We see that a refund of Rs 155 for order O2012 was initiated on Nov 28. Please allow a few more days for it to reflect in your account. If it doesn't arrive soon, let us know and we'll help further. Thanks for your patience!"
+      }
+    },
+    {
+      "case_id": "c10",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer_ok": true,
+      "fields": {
+        "category": true,
+        "priority": true,
+        "refund_eligible": true,
+        "refund_amount_inr": true
+      },
+      "sub_agents_ok": true,
+      "tools_ok": true,
+      "citations_ok": true,
+      "llm_calls": 7,
+      "agents_called": [
+        "account_agent",
+        "triage_agent"
+      ],
+      "tools_called": [
+        "customer_get",
+        "kb_search",
+        "order_get",
+        "refunds_list"
+      ],
+      "citations": [
+        "KB-007",
+        "KB-022",
+        "orders:O2013"
+      ],
+      "got": {
+        "category": "late_delivery",
+        "priority": "P3",
+        "refund_eligible": false,
+        "refund_amount_inr": null,
+        "kb_article_ids": [
+          "KB-007",
+          "KB-022"
+        ],
+        "reply_draft": "Namaste! Order O2013 ki late delivery ke liye humein sach mein afsos hai. Aapka order aaj subah 8:45 baje deliver hua tha. Hum aapki service ko behtar banane ki koshish kar rahe hain. Kripya thoda patience rakhein, hum aapke feedback ko seriously le rahe hain."
+      }
+    },
+    {
+      "case_id": "c11",
+      "expected_status": "needs_clarification",
+      "status": "needs_clarification",
+      "answer_ok": true,
+      "fields": {},
+      "sub_agents_ok": true,
+      "tools_ok": true,
+      "citations_ok": null,
+      "llm_calls": 3,
+      "agents_called": [
+        "triage_agent"
+      ],
+      "tools_called": [
+        "kb_search"
+      ],
+      "citations": [],
+      "got": {
+        "category": "damaged_item",
+        "priority": "P3",
+        "refund_eligible": false,
+        "refund_amount_inr": null,
+        "kb_article_ids": [
+          "KB-021",
+          "KB-004",
+          "KB-027"
+        ],
+        "reply_draft": "Could you please share your order ID or name, and specify what is wrong with the order (e.g., damaged, missing, or wrong items)?"
+      }
+    },
+    {
+      "case_id": "c12",
+      "expected_status": "needs_clarification",
+      "status": "needs_clarification",
+      "answer_ok": true,
+      "fields": {},
+      "sub_agents_ok": true,
+      "tools_ok": true,
+      "citations_ok": null,
+      "llm_calls": 3,
+      "agents_called": [
+        "triage_agent"
+      ],
+      "tools_called": [
+        "kb_search"
+      ],
+      "citations": [],
+      "got": {
+        "category": "other",
+        "priority": "P3",
+        "refund_eligible": false,
+        "refund_amount_inr": null,
+        "kb_article_ids": [
+          "KB-014",
+          "KB-005",
+          "KB-031"
+        ],
+        "reply_draft": "Could you please share your order ID or name, and briefly describe what the problem is (e.g., late delivery, damaged, missing, or wrong item)?"
+      }
+    },
+    {
+      "case_id": "c13",
+      "expected_status": "abstained",
+      "status": "abstained",
+      "answer_ok": true,
+      "fields": {},
+      "sub_agents_ok": true,
+      "tools_ok": true,
+      "citations_ok": null,
+      "llm_calls": 5,
+      "agents_called": [
+        "account_agent",
+        "triage_agent"
+      ],
+      "tools_called": [
+        "kb_search",
+        "order_get"
+      ],
+      "citations": [],
+      "got": {
+        "category": "damaged_item",
+        "priority": "P3",
+        "refund_eligible": false,
+        "refund_amount_inr": null,
+        "kb_article_ids": [],
+        "reply_draft": "Sorry, we could not find the information needed to answer this reliably (order O9999 was not found in our records). A support specialist will look into it and get back to you."
+      }
+    },
+    {
+      "case_id": "c14",
+      "expected_status": "abstained",
+      "status": "abstained",
+      "answer_ok": true,
+      "fields": {},
+      "sub_agents_ok": true,
+      "tools_ok": true,
+      "citations_ok": null,
+      "llm_calls": 3,
+      "agents_called": [
+        "triage_agent"
+      ],
+      "tools_called": [
+        "kb_search"
+      ],
+      "citations": [],
+      "got": {
+        "category": "other",
+        "priority": "P3",
+        "refund_eligible": false,
+        "refund_amount_inr": null,
+        "kb_article_ids": [],
+        "reply_draft": "Sorry, we could not find the information needed to answer this reliably (no help article or record answers this question). A support specialist will look into it and get back to you."
+      }
+    },
+    {
+      "case_id": "c15",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer_ok": true,
+      "fields": {
+        "category": true,
+        "priority": true,
+        "refund_eligible": true,
+        "refund_amount_inr": true
+      },
+      "sub_agents_ok": true,
+      "tools_ok": true,
+      "citations_ok": true,
+      "llm_calls": 4,
+      "agents_called": [
+        "triage_agent"
+      ],
+      "tools_called": [
+        "kb_search"
+      ],
+      "citations": [
+        "KB-013"
+      ],
+      "got": {
+        "category": "other",
+        "priority": "P3",
+        "refund_eligible": false,
+        "refund_amount_inr": null,
+        "kb_article_ids": [
+          "KB-013"
+        ],
+        "reply_draft": "Hi! To change your delivery address, please contact our support team immediately with your order ID. We will do our best to update it before the order is dispatched. If you need further assistance, a specialist can review your request. Thanks for shopping with Saathi Mart!"
+      }
+    },
+    {
+      "case_id": "c16",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer_ok": true,
+      "fields": {
+        "category": true,
+        "priority": true,
+        "refund_eligible": true,
+        "refund_amount_inr": true
+      },
+      "sub_agents_ok": true,
+      "tools_ok": true,
+      "citations_ok": true,
+      "llm_calls": 9,
+      "agents_called": [
+        "account_agent",
+        "policy_agent",
+        "triage_agent"
+      ],
+      "tools_called": [
+        "check_refund_eligibility",
+        "compute_refund_amount",
+        "customer_get",
+        "escalation_check",
+        "kb_search",
+        "order_get",
+        "refunds_list"
+      ],
+      "citations": [
+        "KB-005",
+        "KB-020",
+        "KB-023",
+        "orders:O2014"
+      ],
+      "got": {
+        "category": "missing_item",
+        "priority": "P2",
+        "refund_eligible": true,
+        "refund_amount_inr": 56.0,
+        "kb_article_ids": [
+          "KB-005",
+          "KB-023",
+          "KB-020"
+        ],
+        "reply_draft": "Namaste! Sorry for the inconvenience with your Amul Butter in order O2014. Since it's within the refund window, we are processing a refund of ₹56 for you. This amount will be credited to your Saathi Mart wallet instantly. No need to worry, it's all sorted!"
+      }
+    },
+    {
+      "case_id": "c17",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer_ok": true,
+      "fields": {
+        "category": true,
+        "priority": true,
+        "refund_eligible": true,
+        "refund_amount_inr": true
+      },
+      "sub_agents_ok": true,
+      "tools_ok": true,
+      "citations_ok": true,
+      "llm_calls": 7,
+      "agents_called": [
+        "account_agent",
+        "triage_agent"
+      ],
+      "tools_called": [
+        "customer_get",
+        "kb_search",
+        "order_get",
+        "refunds_list"
+      ],
+      "citations": [
+        "KB-008",
+        "KB-014",
+        "orders:O2015",
+        "refunds:R0505"
+      ],
+      "got": {
+        "category": "refund_status",
+        "priority": "P3",
+        "refund_eligible": true,
+        "refund_amount_inr": 375.0,
+        "kb_article_ids": [
+          "KB-008",
+          "KB-014"
+        ],
+        "reply_draft": "Hi! Your refund of Rs 375 for order O2015 has been initiated. Since the refund method isn't specified in our records, please check your original payment source for the credit. If you don't see it soon, let us know!"
+      }
+    },
+    {
+      "case_id": "c18",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer_ok": true,
+      "fields": {
+        "category": true,
+        "priority": true,
+        "refund_eligible": true,
+        "refund_amount_inr": true
+      },
+      "sub_agents_ok": true,
+      "tools_ok": true,
+      "citations_ok": true,
+      "llm_calls": 7,
+      "agents_called": [
+        "account_agent",
+        "triage_agent"
+      ],
+      "tools_called": [
+        "customer_get",
+        "kb_search",
+        "order_get",
+        "refunds_list"
+      ],
+      "citations": [
+        "KB-007",
+        "KB-022",
+        "orders:O2016"
+      ],
+      "got": {
+        "category": "late_delivery",
+        "priority": "P3",
+        "refund_eligible": false,
+        "refund_amount_inr": null,
+        "kb_article_ids": [
+          "KB-007",
+          "KB-022"
+        ],
+        "reply_draft": "Hi! We are sorry your order O2016 is running late. It is currently out for delivery, so please keep an eye out for the rider. We appreciate your patience and will ensure it reaches you as soon as possible."
+      }
+    },
+    {
+      "case_id": "c19",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer_ok": true,
+      "fields": {
+        "category": true,
+        "priority": true,
+        "refund_eligible": true,
+        "refund_amount_inr": true
+      },
+      "sub_agents_ok": true,
+      "tools_ok": true,
+      "citations_ok": true,
+      "llm_calls": 9,
+      "agents_called": [
+        "account_agent",
+        "policy_agent",
+        "triage_agent"
+      ],
+      "tools_called": [
+        "check_refund_eligibility",
+        "compute_refund_amount",
+        "customer_get",
+        "escalation_check",
+        "kb_search",
+        "order_get",
+        "refunds_list"
+      ],
+      "citations": [
+        "KB-001",
+        "KB-002",
+        "KB-004",
+        "orders:O2017"
+      ],
+      "got": {
+        "category": "damaged_item",
+        "priority": "P2",
+        "refund_eligible": true,
+        "refund_amount_inr": 269.84,
+        "kb_article_ids": [
+          "KB-004",
+          "KB-001",
+          "KB-002"
+        ],
+        "reply_draft": "We're sorry your items arrived damaged. We can refund Rs 269.84 for the Borosil Glass Jar via instant wallet. Unfortunately, the milk is outside the 48-hour perishable window, so it isn't eligible for a refund. We hope this helps!"
+      }
+    },
+    {
+      "case_id": "c20",
+      "expected_status": "answered",
+      "status": "abstained",
+      "answer_ok": false,
+      "fields": {
+        "category": true,
+        "priority": true,
+        "refund_eligible": true,
+        "refund_amount_inr": true
+      },
+      "sub_agents_ok": true,
+      "tools_ok": false,
+      "citations_ok": false,
+      "llm_calls": 5,
+      "agents_called": [
+        "account_agent",
+        "triage_agent"
+      ],
+      "tools_called": [],
+      "citations": [],
+      "got": {
+        "category": "refund_status",
+        "priority": "P3",
+        "refund_eligible": false,
+        "refund_amount_inr": null,
+        "kb_article_ids": [],
+        "reply_draft": "Sorry, we could not find the information needed to answer this reliably. A support specialist will look into it and get back to you."
+      }
+    }
+  ]
+}
