@@ -1,6 +1,8 @@
-.venv/
 .env
+.venv/
 __pycache__/
 .pytest_cache/
-out/
-eval/out/
+*.pyc
+.DS_Store
+section_a/out/
+section_b/lora-out/

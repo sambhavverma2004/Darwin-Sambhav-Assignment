@@ -1,0 +1,67 @@
+{
+  "base_test": {
+    "n": 200,
+    "valid_json": 1.0,
+    "field_f1": 0.796,
+    "field_precision": 0.7973,
+    "field_recall": 0.7948,
+    "exact_match": 0.28,
+    "field_acc": {
+      "intent": 0.745,
+      "sentiment": 0.59,
+      "order_id": 0.98,
+      "product_name": 0.78,
+      "city": 0.94,
+      "amount_inr": 0.87
+    }
+  },
+  "finetuned_test": {
+    "n": 200,
+    "valid_json": 1.0,
+    "field_f1": 1.0,
+    "field_precision": 1.0,
+    "field_recall": 1.0,
+    "exact_match": 1.0,
+    "field_acc": {
+      "intent": 1.0,
+      "sentiment": 1.0,
+      "order_id": 1.0,
+      "product_name": 1.0,
+      "city": 1.0,
+      "amount_inr": 1.0
+    }
+  },
+  "base_hard": {
+    "n": 40,
+    "valid_json": 1.0,
+    "field_f1": 0.8453,
+    "field_precision": 0.8596,
+    "field_recall": 0.8315,
+    "exact_match": 0.425,
+    "field_acc": {
+      "intent": 0.9,
+      "sentiment": 0.75,
+      "order_id": 0.975,
+      "product_name": 0.75,
+      "city": 0.95,
+      "amount_inr": 0.85
+    }
+  },
+  "finetuned_hard": {
+    "n": 40,
+    "valid_json": 1.0,
+    "field_f1": 0.8464,
+    "field_precision": 0.8396,
+    "field_recall": 0.8533,
+    "exact_match": 0.425,
+    "field_acc": {
+      "intent": 0.9,
+      "sentiment": 0.65,
+      "order_id": 0.975,
+      "product_name": 0.775,
+      "city": 0.975,
+      "amount_inr": 0.95
+    }
+  },
+  "source": "Colab T4 run, notebook 'Darwin Section B.ipynb'; fine-tuned model loaded from huggingface.co/samhustler/qwen3-1.7b-hinglish-order-extract-lora"
+}
